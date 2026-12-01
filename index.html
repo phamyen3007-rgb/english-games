@@ -400,10 +400,10 @@
       <button class="unit-tab" type="button" data-filter-unit="5" aria-pressed="false">Unit 5 (10)</button>
       <button class="unit-tab" type="button" data-filter-unit="6" aria-pressed="false">Unit 6 (34)</button>
       <button class="unit-tab" type="button" data-filter-unit="7" aria-pressed="false">Unit 7 (45)</button>
-      <button class="unit-tab" type="button" data-filter-unit="hk1" aria-pressed="false">HK1 Review (1)</button>
+      <button class="unit-tab" type="button" data-filter-unit="hk1" aria-pressed="false">📁 Review HK1 (1)</button>
       </nav>
       <div class="grid">
-<div class="unit-heading" data-unit-heading="hk1"><span>🎓 HK1 Review</span><small>1 game</small></div>
+<div class="unit-heading" data-unit-heading="hk1"><span>📁 Review HK1</span><small>1 game</small></div>
 <a class="game-card locked" data-grade="10" data-unit="hk1" data-title="grade 10 final term 1 hk1 review 10 practice sets 400 questions listening on tap cuoi hoc ky" href="Grade_10_Final_Term_1_10_Sets.html">
 <div class="icon green">HK1</div><h3>Final Term I – 10 Practice Sets</h3><p>Units 3–5 · 350 multiple-choice questions · 50 listening questions · 10 audio recordings.</p><span class="play">Play now →</span></a>
 <!-- GRADE 10: UNIT 1 -->
@@ -1766,8 +1766,13 @@ href="Grade_10_Unit_2_Exercise_1_100_132_Option_C.html">
           <button class="grade-lock" type="button" data-unlock-grade="11">🔒 Log in</button>
         </div>
       </div>
+      <nav class="unit-nav" aria-label="Chọn mục ôn tập lớp 11">
+        <button class="unit-tab active" type="button" data-filter-unit="all" aria-pressed="true">Tất cả (179)</button>
+        <button class="unit-tab" type="button" data-filter-unit="hk1" aria-pressed="false">📁 Review HK1 (1)</button>
+      </nav>
       <div class="grid">
         <!-- GRADE 11: HK1 REVIEW -->
+        <div class="unit-heading" data-unit-heading="hk1"><span>📁 Review HK1</span><small>1 game</small></div>
         <a class="game-card locked" data-grade="11" data-unit="hk1" data-title="grade 11 final term 1 hk1 review 10 practice sets 400 questions listening on tap cuoi hoc ky" href="Grade_11_Final_Term_1_10_Sets.html">
           <div class="icon orange">HK1</div>
           <h3>Final Term I – 10 Practice Sets</h3>
@@ -1775,6 +1780,7 @@ href="Grade_10_Unit_2_Exercise_1_100_132_Option_C.html">
           <span class="play">Play now →</span>
         </a>
 
+<div class="unit-heading" data-unit-heading="other"><span>📚 Unit practice</span><small></small></div>
 <!-- ================= UNIT 1 REVIEW ================= -->
 
 <a class="game-card locked"
@@ -3593,15 +3599,23 @@ href="Grade_10_Unit_2_Exercise_1_100_132_Option_C.html">
           <button class="grade-lock" type="button" data-unlock-grade="12">🔒 Log in</button>
         </div>
       </div>
+      <nav class="unit-nav" aria-label="Chọn mục ôn tập lớp 12">
+        <button class="unit-tab active" type="button" data-filter-unit="all" aria-pressed="true">Tất cả (321)</button>
+        <button class="unit-tab" type="button" data-filter-unit="hk1" aria-pressed="false">📁 Review HK1 (2)</button>
+      </nav>
       <div class="grid">
         <!-- GRADE 12: HK1 REVIEW -->
+        <div class="unit-heading" data-unit-heading="hk1"><span>📁 Review HK1</span><small>2 games</small></div>
         <a class="game-card locked" data-grade="12" data-unit="hk1" data-title="grade 12 final term 1 hk1 review 10 practice sets 430 questions listening on tap cuoi hoc ky" href="Grade_12_Final_Term_1_10_Sets.html">
           <div class="icon purple">HK1</div>
           <h3>Final Term I – 10 Practice Sets</h3>
           <p>Units 1–5 (through Reading) · 350 multiple-choice questions · 80 listening questions · 20 audio recordings.</p>
           <span class="play">Play now →</span>
         </a>
+        <a class="game-card locked" data-grade="12" data-unit="hk1" data-title="grade 12 review hk1 final term 1 hoang le kha hlk 908 2024 2025 de thi chinh thuc on tap hoc ky 1" href="Review_HK1/Grade_12_HLK_HK1_2024_2025_908.html">
+          <div class="icon green">🎯</div><h3>HLK Final Term I – Code 908</h3><p>2024–2025 · 40 questions · 50-minute exam or practice mode · Vietnamese explanations.</p><span class="play">Play now →</span></a>
 
+<div class="unit-heading" data-unit-heading="other"><span>📚 Unit practice</span><small></small></div>
 <!-- ================= UNIT 1 REVIEW ================= -->
 
 <a class="game-card locked"
@@ -6376,34 +6390,33 @@ href="Grade_10_Unit_2_Exercise_1_100_132_Option_C.html">
       if(event.key === "Escape" && backdrop.classList.contains("show")) closeLogin();
     });
 
-    // Combined search and Grade 10 Unit selector. Never changes game URLs or login state.
-    let selectedUnit10 = "all";
-    const unitTabs10 = [...document.querySelectorAll(".unit-tab")];
+    // Independent Review HK1 / unit filters for each grade; preserve every existing URL.
+    const selectedUnits = {"10":"all","11":"all","12":"all"};
     function applyCardFilters(){
       const keyword = searchInput.value.trim().toLowerCase();
       cards.forEach(card => {
-        const searchable = ((card.dataset.title || "") + " " + (card.querySelector("h3")?.textContent || "")).toLowerCase();
-        const searchMatches = searchable.includes(keyword);
-        const unitMatches = card.dataset.grade !== "10" || selectedUnit10 === "all" || card.dataset.unit === selectedUnit10;
-        card.style.display = searchMatches && unitMatches ? "" : "none";
+        const searchable = ((card.dataset.title || "") + " " + (card.querySelector("h3")?.textContent || "") + " " + (card.querySelector("p")?.textContent || "")).toLowerCase();
+        const selected = selectedUnits[card.dataset.grade] || "all";
+        card.style.display = searchable.includes(keyword) && (selected === "all" || card.dataset.unit === selected) ? "" : "none";
       });
       document.querySelectorAll('[data-unit-heading]').forEach(heading => {
         const unit = heading.dataset.unitHeading;
-        const hasVisible = [...document.querySelectorAll('.game-card[data-grade="10"][data-unit="'+unit+'"]')]
-          .some(card => card.style.display !== "none");
-        heading.style.display = hasVisible ? "flex" : "none";
+        const siblings = [...heading.closest('.grade-section').querySelectorAll('.game-card')];
+        const matches = siblings.filter(card => unit === 'other' ? card.dataset.unit !== 'hk1' : card.dataset.unit === unit);
+        heading.style.display = matches.some(card => card.style.display !== "none") ? "flex" : "none";
+        const small = heading.querySelector('small'); if(small) small.textContent = matches.length + (matches.length===1?' game':' games');
       });
     }
-    searchInput.addEventListener("input", applyCardFilters);
-    unitTabs10.forEach(tab => tab.addEventListener("click", () => {
-      selectedUnit10 = tab.dataset.filterUnit;
-      unitTabs10.forEach(item => {
-        const active = item === tab;
-        item.classList.toggle("active", active);
-        item.setAttribute("aria-pressed", String(active));
-      });
-      applyCardFilters();
-    }));
+    function chooseUnit(section,unit){
+      const grade=section.querySelector('.grade-lock').dataset.unlockGrade;
+      selectedUnits[grade]=unit;
+      section.querySelectorAll('.unit-tab').forEach(tab=>{
+        const active=tab.dataset.filterUnit===unit;
+        tab.classList.toggle('active',active);tab.setAttribute('aria-pressed',String(active));
+      });applyCardFilters();
+    }
+    searchInput.addEventListener("input",applyCardFilters);
+    document.querySelectorAll('.unit-tab').forEach(tab=>tab.addEventListener('click',()=>chooseUnit(tab.closest('.grade-section'),tab.dataset.filterUnit)));
 // ===== CHỌN GRADE =====
 
 const gradeTabs = [...document.querySelectorAll(".grade-tab")];
@@ -6437,8 +6450,11 @@ gradeTabs.forEach(tab => {
   });
 });
 
-// mặc định mở Grade 10
-showGrade("10");
+// Open the requested grade/review when returning from a game.
+const hashMatch=location.hash.match(/^#grade(10|11|12)(-hk1)?$/);
+showGrade(hashMatch?hashMatch[1]:"10");
+if(hashMatch&&hashMatch[2]){const section=gradeSections.find(s=>s.querySelector('.grade-lock').dataset.unlockGrade===hashMatch[1]);chooseUnit(section,'hk1');}
+else applyCardFilters();
     refreshLocks();
   </script>
 </body>
