@@ -3608,10 +3608,13 @@ href="Grade_10_Unit_2_Exercise_1_100_132_Option_C.html">
         </div>
       </div>
       <nav class="unit-nav" aria-label="Chọn mục ôn tập lớp 12">
-        <button class="unit-tab active" type="button" data-filter-unit="all" aria-pressed="true">Tất cả (327)</button>
+        <button class="unit-tab active" type="button" data-filter-unit="all" aria-pressed="true">Tất cả (328)</button>
         <button class="unit-tab" type="button" data-filter-unit="hk1" aria-pressed="false">📁 Review HK1 (8)</button>
+        <button class="unit-tab" type="button" data-filter-unit="thithu" aria-pressed="false">📝 Đề thi thử THPT (1)</button>
       </nav>
       <div class="grid">
+        <div class="unit-heading" data-unit-heading="thithu"><span>📝 Đề thi thử THPT</span><small>1 game</small></div>
+        <a class="game-card locked" data-grade="12" data-unit="thithu" data-title="grade 12 đề thi thử thpt de thi thu tot nghiep 2027 2026 2027 sở gddt bắc ninh bac ninh hiệp hoà số 2 hiep hoa lan 2 0805" href="Grade_12/De_thi_thu_THPT/2027_Bac_Ninh_THPT_Hiep_Hoa_2_Lan_2_0805.html"><div class="icon purple">📝</div><h3>2027 – Sở GD&amp;ĐT Bắc Ninh – THPT Hiệp Hoà số 2 – Lần 2</h3><p>Năm học 2026–2027 · Mã đề 0805 · 40 câu · 50 phút · Chấm điểm và giải thích chi tiết từng phương án.</p><span class="play">Play now →</span></a>
         <!-- GRADE 12: HK1 REVIEW -->
         <div class="unit-heading" data-unit-heading="hk1"><span>📁 Review HK1</span><small>8 games</small></div>
         <a class="game-card locked" data-grade="12" data-unit="hk1" data-title="grade 12 final term 1 hk1 review 10 practice sets 430 questions listening on tap cuoi hoc ky" href="Grade_12_Final_Term_1_10_Sets.html">
@@ -6421,7 +6424,7 @@ href="Grade_10_Unit_2_Exercise_1_100_132_Option_C.html">
       document.querySelectorAll('[data-unit-heading]').forEach(heading => {
         const unit = heading.dataset.unitHeading;
         const siblings = [...heading.closest('.grade-section').querySelectorAll('.game-card')];
-        const matches = siblings.filter(card => unit === 'other' ? card.dataset.unit !== 'hk1' : card.dataset.unit === unit);
+        const matches = siblings.filter(card => unit === 'other' ? !['hk1','thithu'].includes(card.dataset.unit) : card.dataset.unit === unit);
         heading.style.display = matches.some(card => card.style.display !== "none") ? "flex" : "none";
         const small = heading.querySelector('small'); if(small) small.textContent = matches.length + (matches.length===1?' game':' games');
       });
@@ -6470,9 +6473,9 @@ gradeTabs.forEach(tab => {
 });
 
 // Open the requested grade/review when returning from a game.
-const hashMatch=location.hash.match(/^#grade(10|11|12)(-hk1)?$/);
+const hashMatch=location.hash.match(/^#grade(10|11|12)(-hk1|-thithu)?$/);
 showGrade(hashMatch?hashMatch[1]:"10");
-if(hashMatch&&hashMatch[2]){const section=gradeSections.find(s=>s.querySelector('.grade-lock').dataset.unlockGrade===hashMatch[1]);chooseUnit(section,'hk1');}
+if(hashMatch&&hashMatch[2]){const section=gradeSections.find(s=>s.querySelector('.grade-lock').dataset.unlockGrade===hashMatch[1]);chooseUnit(section,hashMatch[2].slice(1));}
 else applyCardFilters();
     refreshLocks();
   </script>
