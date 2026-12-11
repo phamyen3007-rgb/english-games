@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#6d28d9">
-<title>Grade 12 · Random Challenge (5–12 questions)</title>
+<title>Grade 12 · Two-Round Challenge (10–15 questions total)</title>
 <style>
 
 :root{--bg:#f5f3ff;--panel:#fff;--ink:#312e81;--muted:#64748b;--line:#d8c8fc;--brand:#6d28d9;--brand2:#6d28d9;--soft:#ede9fe;--good:#15803d;--goodbg:#f0fdf4;--bad:#b91c1c;--badbg:#fff1f2;--warn:#6d28d9;--shadow:0 16px 45px rgba(30,64,175,.10)}
@@ -22,7 +22,7 @@
 @media(max-width:720px){.heart-display{font-size:19px;letter-spacing:1px}} .final-score-number{font-size:42px;font-weight:950;color:var(--brand);margin:12px 0}
 </style></head><body><div class="wrap">
 <div class="hero"><div class="brand"><h1>Grade 12 · Final Term I Challenge</h1><p>60 random practice parts · 350 questions</p></div></div>
-<section id="startScreen" class="card start"><div class="start-grid"><div><div class="pill">RANDOM PART CHALLENGE</div><h2>Two rounds. Five hearts.</h2><p>Complete two compulsory rounds, with 5–12 questions per round.</p><ul class="features"><li><span class="tick">✓</span><span>Each round has 5–12 questions: one long part or two short parts of different types. Only the current part is visible.</span></li><li><span class="tick">♥</span><span>One wrong answer costs one heart. Correct answers keep your hearts.</span></li><li><span class="tick">↻</span><span>Five hearts are shared across both rounds. Lose all five and restart the challenge with different parts.</span></li><li><span class="tick">✓</span><span>Answer feedback and explanations appear immediately. Finish both rounds with at least one heart to receive your final score out of 10.</span></li></ul><div class="locked-listening">🔒 Listening locked / Phần nghe tạm khóa</div></div><div class="startbox"><div class="field"><label for="studentName">Student name / Họ tên học sinh</label><input id="studentName" maxlength="50" required autocomplete="name" placeholder="Enter your name"></div><div id="nameMessage" class="warning hidden" role="alert">Please enter your name.</div><button id="startBtn" class="btn primary wide" type="button">Start random challenge / Bắt đầu</button><p class="note">🔒 Chế độ chọn đề đã khóa. Hệ thống tự chọn 1 phần dài hoặc 2 phần ngắn khác dạng (5–12 câu), ẩn mã đề gốc. Phải hoàn thành 2 Round. Có 5 trái tim dùng chung, điểm tổng kết /10 chỉ hiện sau Round 2.</p></div></div></section>
+<section id="startScreen" class="card start"><div class="start-grid"><div><div class="pill">RANDOM PART CHALLENGE</div><h2>Two rounds. Five hearts.</h2><p>Complete two compulsory rounds, with 10–15 questions in total.</p><ul class="features"><li><span class="tick">✓</span><span>Each challenge has 10–15 questions across two rounds. Each round has one complete part, or two short parts if they fit the total. Parts are of different exercise types. Only the current part is visible.</span></li><li><span class="tick">♥</span><span>One wrong answer costs one heart. Correct answers keep your hearts.</span></li><li><span class="tick">↻</span><span>Five hearts are shared across both rounds. Lose all five and restart the challenge with different parts.</span></li><li><span class="tick">✓</span><span>Answer feedback and explanations appear immediately. Finish both rounds with at least one heart to receive your final score out of 10.</span></li></ul><div class="locked-listening">🔒 Listening locked / Phần nghe tạm khóa</div></div><div class="startbox"><div class="field"><label for="studentName">Student name / Họ tên học sinh</label><input id="studentName" maxlength="50" required autocomplete="name" placeholder="Enter your name"></div><div id="nameMessage" class="warning hidden" role="alert">Please enter your name.</div><button id="startBtn" class="btn primary wide" type="button">Start random challenge / Bắt đầu</button><p class="note">🔒 Chế độ chọn đề đã khóa. Hệ thống tự chọn các phần khác dạng, ẩn mã đề gốc. Phải hoàn thành 2 Round với tổng 10–15 câu. Có 5 trái tim dùng chung, điểm tổng kết /10 chỉ hiện sau Round 2.</p></div></div></section>
 <main id="game" class="game"><section class="card topbar challenge-bar"><div><div id="roundLabel" class="progress-label"></div><div class="progress-row"><div class="progress" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div><span id="progressLabel" class="progress-label"></span></div></div><div class="stats"><div id="hearts" class="heart-display" role="status" aria-live="polite"></div><div id="scoreStat" class="stat"></div></div></section><div id="questionsArea"></div><div id="advanceBox" class="card challenge-end hidden"><p>✓ Part complete! Continue with your remaining hearts.</p><button id="advanceBtn" class="btn primary wide" type="button">Continue / Sang phần tiếp theo</button></div><section id="roundEnd" class="card challenge-end hidden" role="status" aria-live="polite"><h2 id="endTitle"></h2><p id="endDetail"></p><button id="nextBtn" class="btn primary wide" type="button">Continue / Tiếp tục</button></section></main>
 <section id="finalScreen" class="card hidden" style="padding:28px;text-align:center" role="status" aria-live="polite">
 <div class="pill">🔒 SUBMITTED · LƯỢT ĐÃ KHÓA</div>
@@ -47,8 +47,8 @@ const POOL=BANK.sets.flatMap(set=>GROUPS.map(([label,first,last,p])=>({
 const byId=new Map(POOL.map(p=>[p.id,p]));
 function partType(p){return p.first<=12?'Cloze':p.first===13?'Arrangement':p.first<=30?'Reading':'Sentence transformation';}
 const $=id=>document.getElementById(id);
-const STORAGE='grade12_two_rounds_five_hearts_v1';
-const MAX_HEARTS=5, REQUIRED_ROUNDS=2;
+const STORAGE='grade12_two_rounds_10to15_v1';
+const MAX_HEARTS=5, REQUIRED_ROUNDS=2, MIN_TOTAL=10, MAX_TOTAL=15;
 let round=null;
 function shuffle(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function save(){try{sessionStorage.setItem(STORAGE,JSON.stringify(round));}catch(e){}}
@@ -62,23 +62,42 @@ function status(){
  const hearts=Math.max(0,MAX_HEARTS-previousWrong-wrong);
  return {answered,wrong,total,hearts,correct:answered-wrong,ended:hearts===0||answered===total,won:hearts>0&&answered===total};
 }
+function planChallenge(excluded){
+ // Select both rounds before the student starts; never split a passage.
+ // The available intact sections have 5, 6 or 8 questions.
+ // A 6-question part is always Cloze; distinct types therefore exclude 6+6.
+ const templates=[[[5],[5]],[[5],[6]],[[5],[8]],[[6],[8]],[[5,5],[5]]];
+ const shape=shuffle(shuffle(templates)[0]);
+ const plan=shape.map(row=>row.map(()=>null));
+ const slots=shape.flatMap((row,i)=>row.map((size,j)=>({size,i,j}))).sort((a,b)=>b.size-a.size);
+ const types=new Set();
+ const available=POOL.filter(p=>!excluded.has(p.id));
+ for(const slot of slots){
+   const choices=available.filter(p=>p.questions.length===slot.size&&!types.has(partType(p)));
+   const chosen=shuffle(choices)[0];
+   if(!chosen)throw Error('No compatible part for challenge');
+   plan[slot.i][slot.j]=chosen.id;types.add(partType(chosen));
+ }
+ return plan;
+}
+function validPlan(plan){
+ if(!Array.isArray(plan)||plan.length!==REQUIRED_ROUNDS||plan.some(ids=>!Array.isArray(ids)||![1,2].includes(ids.length)||!ids.every(id=>byId.has(id))))return false;
+ const parts=plan.flat().map(id=>byId.get(id));
+ if(new Set(parts.map(p=>partType(p))).size!==parts.length)return false;
+ if(plan.some(ids=>ids.length===2&&ids.some(id=>byId.get(id).questions.length!==5)))return false;
+ const total=parts.reduce((n,p)=>n+p.questions.length,0);
+ return total>=MIN_TOTAL&&total<=MAX_TOTAL;
+}
 function newRound(name,previous,continueChallenge=false){
  if(round&&round.finishedAt)return;
- // Long parts stand alone; short parts are paired without exceeding 12 questions.
+ if(continueChallenge&&(!previous||!status().won||previous.number!==1))return;
  const history=continueChallenge?[...previous.history,{parts:previous.parts.slice(),correct:status().correct,wrong:status().wrong,total:status().total}]:[];
- const excluded=new Set(previous?[...previous.history.flatMap(h=>h.parts),...previous.parts]:[]);
- const available=POOL.filter(p=>!excluded.has(p.id));
- const first=shuffle(available)[0];
- const parts=[first];
- if(first.questions.length<=6){
-   const partner=shuffle(available.filter(p=>p.id!==first.id&&partType(p)!==partType(first)&&p.questions.length<=6&&p.questions.length+first.questions.length<=12))[0];
-   if(!partner)throw Error('No compatible part');
-   parts.push(partner);
- }
- const total=parts.reduce((n,p)=>n+p.questions.length,0);
- if(total<5||total>12)throw Error('Invalid round length');
+ const excluded=new Set(previous?(previous.plan||[previous.parts]).flat():[]);
+ const plan=continueChallenge?previous.plan:planChallenge(excluded);
+ if(!validPlan(plan))throw Error('Invalid challenge plan');
+ const parts=plan[history.length].map(id=>byId.get(id));
  const orders={};parts.forEach(p=>p.questions.forEach(q=>orders[q.id]=shuffle(q.options)));
- round={name,number:history.length+1,history,parts:parts.map(p=>p.id),active:0,orders,answers:{},finishedAt:null};
+ round={name,number:history.length+1,history,plan,parts:parts.map(p=>p.id),active:0,orders,answers:{},finishedAt:null};
  save();render();window.scrollTo({top:0,behavior:'instant'});
 }
 function marked(target,value){
@@ -149,7 +168,9 @@ function update(){
  $('hearts').replaceChildren();
  for(let i=0;i<MAX_HEARTS;i++)$('hearts').append(el('span',i<s.hearts?'':'heart-lost',i<s.hearts?'❤️':'🖤'));
  $('hearts').setAttribute('aria-label',s.hearts+' of '+MAX_HEARTS+' hearts remaining');
- $('scoreStat').textContent=s.answered+' / '+s.total+' answered';
+ const assigned=round.plan.flat().reduce((n,id)=>n+byId.get(id).questions.length,0);
+ const done=round.history.reduce((n,h)=>n+h.total,s.answered);
+ $('scoreStat').textContent='Total: '+done+' / '+assigned;
  allQuestions().forEach(q=>paintQuestion(q,s));
  $('advanceBox').classList.toggle('hidden',!canAdvance());
  $('roundEnd').classList.toggle('hidden',!s.ended);
@@ -204,7 +225,8 @@ function validRound(r){
  if(r.history.some(h=>!Array.isArray(h.parts)||!h.parts.every(id=>byId.has(id))||!Number.isInteger(h.correct)||!Number.isInteger(h.wrong)||h.correct<0||h.wrong<0||h.correct+h.wrong!==h.total||h.total!==h.parts.reduce((n,id)=>n+byId.get(id).questions.length,0)||h.total<5||h.total>12||h.wrong>=MAX_HEARTS))return false;
  if(r.finishedAt&&(!Number.isFinite(Date.parse(r.finishedAt))||r.number!==REQUIRED_ROUNDS))return false;
  if(new Set(r.parts.map(id=>partType(byId.get(id)))).size!==r.parts.length)return false;
- if(questions.length<5||questions.length>12||(sizes.length===1&&sizes[0]<=6)||(sizes.length===2&&sizes.some(n=>n>6)))return false;
+ if(!validPlan(r.plan)||JSON.stringify(r.parts)!==JSON.stringify(r.plan[r.number-1])||r.history.some((h,i)=>JSON.stringify(h.parts)!==JSON.stringify(r.plan[i])))return false;
+ if(questions.length<5||questions.length>10)return false;
  if(r.parts.slice(0,r.active).some(id=>byId.get(id).questions.some(q=>!Object.hasOwn(r.answers,q.id))))return false;
  if(r.parts.slice(r.active+1).some(id=>byId.get(id).questions.some(q=>Object.hasOwn(r.answers,q.id))))return false;
  return questions.every(q=>Array.isArray(r.orders[q.id])&&r.orders[q.id].length===4&&new Set(r.orders[q.id]).size===4&&r.orders[q.id].every(o=>q.options.includes(o)))&&Object.entries(r.answers).every(([id,v])=>questions.some(q=>q.id===id&&q.options.includes(v)));
