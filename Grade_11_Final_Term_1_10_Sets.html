@@ -22,7 +22,7 @@
 @media(max-width:720px){.heart-display{font-size:19px;letter-spacing:1px}} .final-score-number{font-size:42px;font-weight:950;color:var(--brand);margin:12px 0}
 </style></head><body><div class="wrap">
 <div class="hero"><div class="brand"><h1>Grade 11 · Final Term I Challenge</h1><p>60 random practice parts · 350 questions</p></div></div>
-<section id="startScreen" class="card start"><div class="start-grid"><div><div class="pill">RANDOM PART CHALLENGE</div><h2>Two rounds. Five hearts.</h2><p>Complete two compulsory rounds, with 10–15 questions in total.</p><ul class="features"><li><span class="tick">✓</span><span>Each challenge has 10–15 questions across two rounds. Each round has one complete part, or two short parts if they fit the total. Parts are of different exercise types. Only the current part is visible.</span></li><li><span class="tick">♥</span><span>One wrong answer costs one heart. Correct answers keep your hearts.</span></li><li><span class="tick">↻</span><span>Five hearts are shared across both rounds. Lose all five and restart the challenge with different parts.</span></li><li><span class="tick">✓</span><span>Answer feedback and explanations appear immediately. Finish both rounds with at least one heart to receive your final score out of 10.</span></li></ul></div><div class="startbox"><div class="field"><label for="studentName">Student name / Họ tên học sinh</label><input id="studentName" maxlength="50" required autocomplete="name" placeholder="Enter your name"></div><div id="nameMessage" class="warning hidden" role="alert">Please enter your name.</div><button id="startBtn" class="btn primary wide" type="button">Start random challenge / Bắt đầu</button><p class="note">🔒 Chế độ chọn đề đã khóa. Hệ thống tự chọn các phần khác dạng, ẩn mã đề gốc. Phải hoàn thành 2 Round với tổng 10–15 câu. Có 5 trái tim dùng chung, điểm tổng kết /10 chỉ hiện sau Round 2.</p></div></div></section>
+<section id="startScreen" class="card start"><div class="start-grid"><div><div class="pill">RANDOM PART CHALLENGE</div><h2>Two rounds. Five hearts.</h2><p>Complete two compulsory rounds, with 10–15 questions in total.</p><ul class="features"><li><span class="tick">✓</span><span>Each challenge has 10–15 questions across two rounds. Each round has one complete part, or two short parts if they fit the total. Every challenge includes one complete Reading passage (Reading 1 or Reading 2). Parts are of different exercise types. Only the current part is visible.</span></li><li><span class="tick">♥</span><span>One wrong answer costs one heart. Correct answers keep your hearts.</span></li><li><span class="tick">↻</span><span>Five hearts are shared across both rounds. Lose all five and restart the challenge with different parts.</span></li><li><span class="tick">✓</span><span>Answer feedback and explanations appear immediately. Finish both rounds with at least one heart to receive your final score out of 10.</span></li></ul></div><div class="startbox"><div class="field"><label for="studentName">Student name / Họ tên học sinh</label><input id="studentName" maxlength="50" required autocomplete="name" placeholder="Enter your name"></div><div id="nameMessage" class="warning hidden" role="alert">Please enter your name.</div><button id="startBtn" class="btn primary wide" type="button">Start random challenge / Bắt đầu</button><p class="note">🔒 Chế độ chọn đề đã khóa. Hệ thống tự chọn các phần khác dạng, ẩn mã đề gốc. Phải hoàn thành 2 Round với tổng 10–15 câu, bắt buộc có 1 bài đọc hiểu (Reading 1 hoặc Reading 2). Có 5 trái tim dùng chung, điểm tổng kết /10 chỉ hiện sau Round 2.</p></div></div></section>
 <main id="game" class="game"><section class="card topbar challenge-bar"><div><div id="roundLabel" class="progress-label"></div><div class="progress-row"><div class="progress" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div><span id="progressLabel" class="progress-label"></span></div></div><div class="stats"><div id="hearts" class="heart-display" role="status" aria-live="polite"></div><div id="scoreStat" class="stat"></div></div></section><div id="questionsArea"></div><div id="advanceBox" class="card challenge-end hidden"><p>✓ Part complete! Continue with your remaining hearts.</p><button id="advanceBtn" class="btn primary wide" type="button">Continue / Sang phần tiếp theo</button></div><section id="roundEnd" class="card challenge-end hidden" role="status" aria-live="polite"><h2 id="endTitle"></h2><p id="endDetail"></p><button id="nextBtn" class="btn primary wide" type="button">Continue / Tiếp tục</button></section></main>
 <section id="finalScreen" class="card hidden" style="padding:28px;text-align:center" role="status" aria-live="polite">
 <div class="pill">🔒 SUBMITTED · LƯỢT ĐÃ KHÓA</div>
@@ -63,27 +63,29 @@ function status(){
  return {answered,wrong,total,hearts,correct:answered-wrong,ended:hearts===0||answered===total,won:hearts>0&&answered===total};
 }
 function planChallenge(excluded){
- // Select both rounds before the student starts; never split a passage.
- // The available intact sections have 5, 6 or 8 questions.
- // A 6-question part is always Cloze; distinct types therefore exclude 6+6.
+ // Always include exactly one complete Reading passage (5 or 8 questions).
  const templates=[[[5],[5]],[[5],[6]],[[5],[8]],[[6],[8]],[[5,5],[5]]];
  const shape=shuffle(shuffle(templates)[0]);
  const plan=shape.map(row=>row.map(()=>null));
- const slots=shape.flatMap((row,i)=>row.map((size,j)=>({size,i,j}))).sort((a,b)=>b.size-a.size);
- const types=new Set();
+ const slots=shape.flatMap((row,i)=>row.map((size,j)=>({size,i,j})));
+ const readingSlot=slots.find(slot=>slot.size===8)||shuffle(slots.filter(slot=>slot.size===5))[0];
  const available=POOL.filter(p=>!excluded.has(p.id));
- for(const slot of slots){
-   const choices=available.filter(p=>p.questions.length===slot.size&&!types.has(partType(p)));
-   const chosen=shuffle(choices)[0];
+ const reading=shuffle(available.filter(p=>partType(p)==='Reading'&&p.questions.length===readingSlot.size))[0];
+ if(!reading)throw Error('No compatible Reading passage');
+ plan[readingSlot.i][readingSlot.j]=reading.id;
+ const types=new Set(['Reading']);
+ for(const slot of slots.filter(s=>s!==readingSlot).sort((a,b)=>b.size-a.size)){
+   const chosen=shuffle(available.filter(p=>p.questions.length===slot.size&&!types.has(partType(p))))[0];
    if(!chosen)throw Error('No compatible part for challenge');
    plan[slot.i][slot.j]=chosen.id;types.add(partType(chosen));
  }
  return plan;
 }
-function validPlan(plan){
+function validPlan(plan,allowLegacyCompleted=false){
  if(!Array.isArray(plan)||plan.length!==REQUIRED_ROUNDS||plan.some(ids=>!Array.isArray(ids)||![1,2].includes(ids.length)||!ids.every(id=>byId.has(id))))return false;
  const parts=plan.flat().map(id=>byId.get(id));
  if(new Set(parts.map(p=>partType(p))).size!==parts.length)return false;
+ if(!allowLegacyCompleted&&parts.filter(p=>partType(p)==='Reading').length!==1)return false;
  if(plan.some(ids=>ids.length===2&&ids.some(id=>byId.get(id).questions.length!==5)))return false;
  const total=parts.reduce((n,p)=>n+p.questions.length,0);
  return total>=MIN_TOTAL&&total<=MAX_TOTAL;
@@ -225,7 +227,7 @@ function validRound(r){
  if(r.history.some(h=>!Array.isArray(h.parts)||!h.parts.every(id=>byId.has(id))||!Number.isInteger(h.correct)||!Number.isInteger(h.wrong)||h.correct<0||h.wrong<0||h.correct+h.wrong!==h.total||h.total!==h.parts.reduce((n,id)=>n+byId.get(id).questions.length,0)||h.total<5||h.total>12||h.wrong>=MAX_HEARTS))return false;
  if(r.finishedAt&&(!Number.isFinite(Date.parse(r.finishedAt))||r.number!==REQUIRED_ROUNDS))return false;
  if(new Set(r.parts.map(id=>partType(byId.get(id)))).size!==r.parts.length)return false;
- if(!validPlan(r.plan)||JSON.stringify(r.parts)!==JSON.stringify(r.plan[r.number-1])||r.history.some((h,i)=>JSON.stringify(h.parts)!==JSON.stringify(r.plan[i])))return false;
+ if(!validPlan(r.plan,!!r.finishedAt)||JSON.stringify(r.parts)!==JSON.stringify(r.plan[r.number-1])||r.history.some((h,i)=>JSON.stringify(h.parts)!==JSON.stringify(r.plan[i])))return false;
  if(questions.length<5||questions.length>10)return false;
  if(r.parts.slice(0,r.active).some(id=>byId.get(id).questions.some(q=>!Object.hasOwn(r.answers,q.id))))return false;
  if(r.parts.slice(r.active+1).some(id=>byId.get(id).questions.some(q=>Object.hasOwn(r.answers,q.id))))return false;
