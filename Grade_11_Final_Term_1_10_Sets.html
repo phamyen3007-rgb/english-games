@@ -20,7 +20,12 @@
 
 .challenge-bar{position:sticky;top:0;z-index:10;background:#fff;box-shadow:0 5px 20px #713f1214}.heart-display{font-size:24px;letter-spacing:4px;white-space:nowrap}.heart-lost{filter:grayscale(1);opacity:.35}.challenge-part{margin:24px 0 12px}.challenge-part h2{font-size:22px;margin:8px 0}.option.correct-choice{border-color:#16a34a;background:#f0fdf4;color:#166534}.option.wrong-choice{border-color:#dc2626;background:#fff1f2;color:#991b1b}.option:disabled{opacity:1;cursor:default}.challenge-end{margin:18px 0;padding:22px;scroll-margin-top:110px}.question-box{scroll-margin-top:115px}.part-label{margin-top:15px}.challenge-result{font-size:22px;font-weight:900}.game .question{font-size:19px}.game .option{font-size:16px}.challenge-bar .stats{align-items:center}.question-box .feedback{overflow-wrap:anywhere}@media(max-width:720px){.heart-display{font-size:21px}.challenge-bar{gap:6px}.challenge-bar .stats{justify-content:space-between}.question-box{scroll-margin-top:150px}}
 @media(max-width:720px){.heart-display{font-size:19px;letter-spacing:1px}} .final-score-number{font-size:42px;font-weight:950;color:var(--brand);margin:12px 0}
- .achievement-badge{max-width:440px;margin:22px auto 4px;padding:22px 16px;border:2px solid var(--medal-edge);border-radius:22px;background:var(--medal-bg);color:var(--medal-ink);box-shadow:0 8px 20px #00000012}.achievement-badge.gold{--medal-edge:#d4a017;--medal-bg:#fff6ce;--medal-ink:#754c00}.achievement-badge.silver{--medal-edge:#94a3b8;--medal-bg:#eef2f7;--medal-ink:#334155}.achievement-badge.bronze{--medal-edge:#bd794d;--medal-bg:#fff0df;--medal-ink:#78350f}.achievement-icon{font-size:64px;line-height:1.15}.achievement-kicker{font-size:11px;font-weight:850;letter-spacing:1px;margin:9px 0}.achievement-badge .achievement-title{font-size:23px;margin:6px 0;color:inherit}.achievement-badge .achievement-message{color:inherit;margin:8px 0 0;font-weight:650}
+ .achievement-badge{position:relative;isolation:isolate;overflow:hidden;max-width:510px;margin:26px auto 6px;padding:24px 18px 26px;border:1px solid var(--award-edge);border-radius:26px;background:radial-gradient(ellipse at 50% 32%,var(--award-halo),transparent 57%),linear-gradient(155deg,var(--award-light),var(--award-dark) 65%,#0b1024);color:#fff;box-shadow:0 16px 40px #0f172a38,inset 0 0 0 5px #ffffff0d;text-align:center}
+ .achievement-badge.gold{--award-edge:#f8cb60;--award-light:#594016;--award-dark:#21152a;--award-halo:#f7bc4155;--award-accent:#ffe39a}
+ .achievement-badge.silver{--award-edge:#b8d3f2;--award-light:#314a68;--award-dark:#131d3b;--award-halo:#bddef85c;--award-accent:#e3f2ff}
+ .achievement-badge.bronze{--award-edge:#efb083;--award-light:#713d32;--award-dark:#2b1a2c;--award-halo:#f5a06b55;--award-accent:#ffd1a5}
+ .achievement-kicker{position:relative;color:var(--award-accent);font-size:11px;font-weight:900;letter-spacing:2px;margin:0 0 2px}.achievement-art{position:relative;width:min(100%,300px);margin:0 auto;aspect-ratio:300/250}.achievement-art svg{width:100%;height:100%;display:block;overflow:visible}.achievement-badge .achievement-title{position:relative;font-size:clamp(24px,5vw,32px);font-weight:950;letter-spacing:.8px;line-height:1.15;margin:2px 0 9px;color:var(--award-accent);text-shadow:0 2px 12px #0008}.achievement-badge .achievement-message{position:relative;color:#fff;margin:7px 0 0;font-size:15px;font-weight:650}.achievement-rank{position:relative;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--award-edge);border-radius:99px;padding:6px 13px;font-size:11px;font-weight:900;letter-spacing:1.6px;color:var(--award-accent);background:#ffffff0c;margin:0 0 8px}.achievement-hearts{font-size:17px;letter-spacing:4px;margin:12px 0 0}.achievement-badge.celebrate .achievement-art{animation:award-arrive .85s cubic-bezier(.2,.8,.22,1.2) both}.achievement-badge.celebrate .award-star{animation:award-glint 1.4s ease-in-out 2;transform-box:fill-box;transform-origin:center}.achievement-badge.celebrate .award-star:nth-child(even){animation-delay:.28s}.award-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}.award-confetti i{position:absolute;top:-16px;left:var(--x);width:var(--w);height:calc(var(--w)*1.7);border-radius:2px;background:var(--c);opacity:0;animation:award-fall var(--duration) var(--delay) cubic-bezier(.12,.45,.4,1) both}.award-confetti i:nth-child(3n){border-radius:50%;height:var(--w)}
+ @keyframes award-arrive{from{opacity:0;transform:translateY(24px) scale(.72)}to{opacity:1;transform:none}}@keyframes award-glint{0%,100%{opacity:.65;transform:scale(.8)}50%{opacity:1;transform:scale(1.32)}}@keyframes award-fall{0%{opacity:0;transform:translate3d(0,-15px,0) rotate(0deg)}8%{opacity:1}78%{opacity:1}100%{opacity:0;transform:translate3d(var(--drift),470px,0) rotate(var(--spin))}}@media(prefers-reduced-motion:reduce){.achievement-badge.celebrate .achievement-art,.achievement-badge.celebrate .award-star,.award-confetti i{animation:none!important}.award-confetti{display:none}}
 </style></head><body><div class="wrap">
 <div class="hero"><div class="brand"><h1>Grade 11 · Final Term I Challenge</h1><p>60 random practice parts · 350 questions</p></div></div>
 <section id="startScreen" class="card start"><div class="start-grid"><div><div class="pill">RANDOM PART CHALLENGE</div><h2>Two rounds. Three hearts.</h2><p>Complete two compulsory rounds, with 10–15 questions in total.</p><ul class="features"><li><span class="tick">✓</span><span>Each challenge has 10–15 questions across two rounds. Each round has one complete part, or two short parts if they fit the total. Every challenge includes one complete Reading passage (Reading 1 or Reading 2). Parts are of different exercise types. Only the current part is visible.</span></li><li><span class="tick">♥</span><span>One wrong answer costs one heart. Correct answers keep your hearts.</span></li><li><span class="tick">↻</span><span>Three hearts are shared across both rounds. Lose all three and restart the challenge with different parts.</span></li><li><span class="tick">✓</span><span>Answer feedback and explanations appear immediately. Finish both rounds with at least one heart to receive your final score out of 10 and a Gold, Silver or Bronze achievement badge.</span></li></ul></div><div class="startbox"><div class="field"><label for="studentName">Student name / Họ tên học sinh</label><input id="studentName" maxlength="50" required autocomplete="name" placeholder="Enter your name"></div><div id="nameMessage" class="warning hidden" role="alert">Please enter your name.</div><button id="startBtn" class="btn primary wide" type="button">Start random challenge / Bắt đầu</button><p class="note">🔒 Chế độ chọn đề đã khóa. Hệ thống tự chọn các phần khác dạng, ẩn mã đề gốc. Phải hoàn thành 2 Round với tổng 10–15 câu, bắt buộc có 1 bài đọc hiểu (Reading 1 hoặc Reading 2). Có 3 trái tim dùng chung. Điểm tổng kết /10 và huy hiệu Vàng, Bạc hoặc Đồng chỉ hiện sau khi hoàn thành Round 2.</p></div></div></section>
@@ -52,7 +57,50 @@ const STORAGE='grade11_two_rounds_10to15_v1';
 const MAX_HEARTS=3, REQUIRED_ROUNDS=2, MIN_TOTAL=10, MAX_TOTAL=15;
 // Keep already-submitted results from the previous five-heart edition locked.
 function heartLimit(r=round){return r&&r.finishedAt&&r.rulesVersion!==2?5:MAX_HEARTS;}
-function achievement(hearts){return hearts===3?{tier:'gold',icon:'🥇',title:'GOLD · XUẤT SẮC',message:'Perfect challenge! Không sai câu nào.'}:hearts===2?{tier:'silver',icon:'🥈',title:'SILVER · GIỎI',message:'Great work! Chỉ sai 1 câu.'}:hearts===1?{tier:'bronze',icon:'🥉',title:'BRONZE · HOÀN THÀNH TỐT',message:'Well done! Chỉ sai 2 câu.'}:null;}
+function achievement(hearts){return hearts===3?{tier:'gold',rank:3,title:'GOLD CHAMPION',message:'Xuất sắc! Perfect challenge – không sai câu nào.'}:hearts===2?{tier:'silver',rank:2,title:'SILVER STAR',message:'Giỏi lắm! Great work – chỉ sai 1 câu.'}:hearts===1?{tier:'bronze',rank:1,title:'BRONZE ACHIEVER',message:'Hoàn thành tốt! Well done – chỉ sai 2 câu.'}:null;}
+function trophyArt(medal){
+ const palettes={gold:['#fffad1','#ffdb70','#cc8419','#7d420e','#fff4a8'],silver:['#ffffff','#dcecff','#819ab8','#3f5377','#f0f8ff'],bronze:['#ffe5cb','#eeb17e','#a95736','#653021','#ffdfac']};
+ const [hi,mid,shade,dark,light]=palettes[medal.tier],id='award-'+medal.tier;
+ return `<svg viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+ <defs>
+ <linearGradient id="${id}-metal" x1="0" y1=".12" x2="1" y2=".32" gradientUnits="objectBoundingBox"><stop stop-color="${dark}"/><stop offset=".16" stop-color="${shade}"/><stop offset=".36" stop-color="${hi}"/><stop offset=".54" stop-color="${mid}"/><stop offset=".76" stop-color="${shade}"/><stop offset=".91" stop-color="${hi}"/><stop offset="1" stop-color="${dark}"/></linearGradient>
+ <linearGradient id="${id}-rim" x2="0" y2="1"><stop stop-color="${hi}"/><stop offset=".47" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/></linearGradient>
+ <linearGradient id="${id}-base" x2="0" y2="1"><stop stop-color="#40516b"/><stop offset=".3" stop-color="#1f2b43"/><stop offset="1" stop-color="#070d19"/></linearGradient>
+ <radialGradient id="${id}-glow"><stop stop-color="${light}" stop-opacity=".4"/><stop offset="1" stop-color="${light}" stop-opacity="0"/></radialGradient>
+ </defs>
+ <circle cx="150" cy="112" r="104" fill="url(#${id}-glow)"/>
+ <circle cx="150" cy="110" r="86" fill="none" stroke="${light}" stroke-opacity=".24" stroke-dasharray="3 6"/>
+ <g fill="${light}"><path class="award-star" d="M42 42l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path class="award-star" d="M252 38l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><path class="award-star" d="M236 133l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path class="award-star" d="M64 128l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><circle cx="72" cy="24" r="2"/><circle cx="221" cy="19" r="2"/><circle cx="270" cy="105" r="2"/><circle cx="33" cy="99" r="2"/></g>
+ <g fill="none" stroke="${mid}" stroke-width="3" opacity=".85"><path d="M83 180C43 162 29 127 39 88M217 180c40-18 54-53 44-92"/></g>
+ <g fill="url(#${id}-rim)" opacity=".9">${[0,1,2,3,4,5].map(i=>{const x=39+i*i*1.16,y=97+i*14,a=-40+i*12;return '<ellipse cx="'+x+'" cy="'+y+'" rx="5" ry="12" transform="rotate('+a+' '+x+' '+y+')"/><ellipse cx="'+(300-x)+'" cy="'+y+'" rx="5" ry="12" transform="rotate('+(-a)+' '+(300-x)+' '+y+')"/>';}).join('')}</g>
+ <ellipse cx="150" cy="235" rx="82" ry="9" fill="#000" opacity=".32"/>
+ <g stroke="${dark}" stroke-width="2" stroke-linejoin="round">
+ <path d="M96 65H66c-11 0-16 8-15 19 2 33 20 51 53 57l4-13C82 123 68 109 65 85c-.4-4 1-6 5-6h26z" fill="url(#${id}-metal)"/>
+ <path d="M204 65h30c11 0 16 8 15 19-2 33-20 51-53 57l-4-13c26-5 40-19 43-43 .4-4-1-6-5-6h-26z" fill="url(#${id}-metal)"/>
+ <path d="M140 145h20l3 30q3 12 20 14v11h-66v-11q17-2 20-14z" fill="url(#${id}-metal)"/>
+ <path d="M86 52h128l-6 49c-4 29-22 48-47 56h-22c-25-8-43-27-47-56z" fill="url(#${id}-metal)"/>
+ <path d="M101 63c0 39 9 66 29 77-12-19-17-43-17-77z" fill="${hi}" opacity=".34" stroke="none"/>
+ <ellipse cx="150" cy="51" rx="67" ry="12" fill="url(#${id}-rim)"/>
+ <ellipse cx="150" cy="50" rx="59" ry="7.5" fill="${dark}"/>
+ <path d="M94 52q56 13 112 0" stroke="${hi}" stroke-width="2" fill="none"/>
+ <path d="M150 75l7 15 17 2-12 12 3 17-15-8-15 8 3-17-12-12 17-2z" fill="${hi}" stroke="${shade}" stroke-width="1.5"/>
+ <rect x="106" y="192" width="88" height="13" rx="4" fill="url(#${id}-rim)"/>
+ <path d="M105 202h90l12 27H93z" fill="url(#${id}-base)" stroke="#090f1d"/>
+ <rect x="123" y="207" width="54" height="17" rx="3" fill="url(#${id}-rim)" stroke="${shade}" stroke-width="1"/>
+ <text x="150" y="219" text-anchor="middle" font-size="10" font-weight="900" fill="${dark}" stroke="none" font-family="system-ui,sans-serif">LEVEL ${medal.rank}</text>
+ <rect x="88" y="229" width="124" height="5" rx="2.5" fill="url(#${id}-rim)" stroke="none"/>
+ </g></svg>`;
+}
+function renderAward(medal,hearts,fresh){
+ const award=el('section','achievement-badge '+medal.tier+(fresh?' celebrate':''));
+ award.setAttribute('aria-label','Achievement: '+medal.title);
+ const art=el('div','achievement-art');art.innerHTML=trophyArt(medal);
+ const rank=el('div','achievement-rank','★ LEVEL '+medal.rank+' · '+medal.tier.toUpperCase()+' ★');
+ const lives=el('div','achievement-hearts','❤️'.repeat(hearts)+'🖤'.repeat(3-hearts));lives.setAttribute('aria-label',hearts+' of 3 hearts remaining');
+ award.append(el('div','achievement-kicker','ACHIEVEMENT UNLOCKED'),art,rank,el('h3','achievement-title',medal.title),el('p','achievement-message',medal.message),lives);
+ if(fresh){const confetti=el('div','award-confetti');confetti.setAttribute('aria-hidden','true');const colors=['#ffe18b','#fff','#92d7ff','#f6a8cc','#a7f3d0'];for(let i=0;i<34;i++){const p=el('i','');p.style.setProperty('--x',(i*37%100)+'%');p.style.setProperty('--w',(4+i%5)+'px');p.style.setProperty('--c',colors[i%colors.length]);p.style.setProperty('--duration',(1.9+(i%7)*.17)+'s');p.style.setProperty('--delay',(i%9)*.075+'s');p.style.setProperty('--drift',((i*47%180)-90)+'px');p.style.setProperty('--spin',(i%2?540:-540)+'deg');confetti.append(p);}award.append(confetti);}
+ return award;
+}
 let round=null;
 function shuffle(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function save(){try{sessionStorage.setItem(STORAGE,JSON.stringify(round));}catch(e){}}
@@ -151,14 +199,15 @@ function isComplete(s=status()){return round.number===REQUIRED_ROUNDS&&s.won;}
 function showFinal(s=status()){
  if(!isComplete(s))return;
  // Persist terminal state before changing screens; reload restores the same result.
- if(!round.finishedAt){round.rulesVersion=2;round.finishedAt=new Date().toISOString();save();}
+ const freshSubmission=!round.finishedAt;
+ if(freshSubmission){round.rulesVersion=2;round.finishedAt=new Date().toISOString();save();}
  const total=round.history.reduce((n,h)=>n+h.total,s.total);
  const correct=round.history.reduce((n,h)=>n+h.correct,s.correct);
  const final=$('finalScore');final.replaceChildren();
  const time=new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date(round.finishedAt));
  final.append(el('h3','','FINAL SCORE'),el('p','','Student: '+round.name),el('div','final-score-number',(10*correct/total).toFixed(2)+' / 10'),el('p','','Correct answers: '+correct+'/'+total+' · Hearts left: '+s.hearts+'/'+heartLimit()),el('p','','Round 1: '+round.history[0].correct+'/'+round.history[0].total+' · Round 2: '+s.correct+'/'+s.total),el('p','','Completed: '+time+' (UTC+7)'));
  const medal=round.rulesVersion===2?achievement(s.hearts):null;
- if(medal){const award=el('section','achievement-badge '+medal.tier);award.setAttribute('aria-label','Achievement: '+medal.title);award.append(el('div','achievement-icon',medal.icon),el('div','achievement-kicker','ACHIEVEMENT UNLOCKED · HUY HIỆU KHEN'),el('h3','achievement-title',medal.title),el('p','achievement-message',medal.message));final.append(award);}
+ if(medal){final.prepend(renderAward(medal,s.hearts,freshSubmission));}
  else if(round.rulesVersion!==2){final.append(el('p','note','Previously submitted under the five-heart rules. Kết quả cũ được giữ nguyên.'));}
  $('questionsArea').replaceChildren();
  $('advanceBox').classList.add('hidden');$('roundEnd').classList.add('hidden');
