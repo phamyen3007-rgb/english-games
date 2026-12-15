@@ -20,9 +20,23 @@
 
 .challenge-bar{position:sticky;top:0;z-index:10;background:#fff;box-shadow:0 5px 20px #064e3b14}.heart-display{font-size:24px;letter-spacing:4px;white-space:nowrap}.heart-lost{filter:grayscale(1);opacity:.35}.challenge-part{margin:24px 0 12px}.challenge-part h2{font-size:22px;margin:8px 0}.option.correct-choice{border-color:#16a34a;background:#f0fdf4;color:#166534}.option.wrong-choice{border-color:#dc2626;background:#fff1f2;color:#991b1b}.option:disabled{opacity:1;cursor:default}.challenge-end{margin:18px 0;padding:22px;scroll-margin-top:110px}.question-box{scroll-margin-top:115px}.part-label{margin-top:15px}.challenge-result{font-size:22px;font-weight:900}.game .question{font-size:19px}.game .option{font-size:16px}.challenge-bar .stats{align-items:center}.question-box .feedback{overflow-wrap:anywhere}@media(max-width:720px){.heart-display{font-size:21px}.challenge-bar{gap:6px}.challenge-bar .stats{justify-content:space-between}.question-box{scroll-margin-top:150px}}
 @media(max-width:720px){.heart-display{font-size:19px;letter-spacing:1px}} .final-score-number{font-size:42px;font-weight:950;color:var(--brand);margin:12px 0}
+ .achievement-badge{position:relative;isolation:isolate;overflow:hidden;max-width:510px;margin:26px auto 6px;padding:24px 18px 26px;border:1px solid var(--award-edge);border-radius:26px;background:radial-gradient(ellipse at 50% 32%,var(--award-halo),transparent 57%),linear-gradient(155deg,var(--award-light),var(--award-dark) 65%,#0b1024);color:#fff;box-shadow:0 16px 40px #0f172a38,inset 0 0 0 5px #ffffff0d;text-align:center}
+ .achievement-badge.gold{--award-edge:#f8cb60;--award-light:#594016;--award-dark:#21152a;--award-halo:#f7bc4155;--award-accent:#ffe39a}
+ .achievement-badge.silver{--award-edge:#b8d3f2;--award-light:#314a68;--award-dark:#131d3b;--award-halo:#bddef85c;--award-accent:#e3f2ff}
+ .achievement-badge.bronze{--award-edge:#efb083;--award-light:#713d32;--award-dark:#2b1a2c;--award-halo:#f5a06b55;--award-accent:#ffd1a5}
+ .achievement-kicker{position:relative;color:var(--award-accent);font-size:11px;font-weight:900;letter-spacing:2px;margin:0 0 2px}.achievement-art{position:relative;width:min(100%,300px);margin:0 auto;aspect-ratio:300/250}.achievement-art svg{width:100%;height:100%;display:block;overflow:visible}.achievement-badge .achievement-title{position:relative;font-size:clamp(24px,5vw,32px);font-weight:950;letter-spacing:.8px;line-height:1.15;margin:2px 0 9px;color:var(--award-accent);text-shadow:0 2px 12px #0008}.achievement-badge .achievement-message{position:relative;color:#fff;margin:7px 0 0;font-size:15px;font-weight:650}.achievement-rank{position:relative;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--award-edge);border-radius:99px;padding:6px 13px;font-size:11px;font-weight:900;letter-spacing:1.6px;color:var(--award-accent);background:#ffffff0c;margin:0 0 8px}.achievement-hearts{font-size:17px;letter-spacing:4px;margin:12px 0 0}.achievement-badge.celebrate .achievement-art{animation:award-arrive .85s cubic-bezier(.2,.8,.22,1.2) both}.achievement-badge.celebrate .award-star{animation:award-glint 1.4s ease-in-out 2;transform-box:fill-box;transform-origin:center}.achievement-badge.celebrate .award-star:nth-child(even){animation-delay:.28s}.award-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}.award-confetti i{position:absolute;top:-16px;left:var(--x);width:var(--w);height:calc(var(--w)*1.7);border-radius:2px;background:var(--c);opacity:0;animation:award-fall var(--duration) var(--delay) cubic-bezier(.12,.45,.4,1) both}.award-confetti i:nth-child(3n){border-radius:50%;height:var(--w)}
+ @keyframes award-arrive{from{opacity:0;transform:translateY(24px) scale(.72)}to{opacity:1;transform:none}}@keyframes award-glint{0%,100%{opacity:.65;transform:scale(.8)}50%{opacity:1;transform:scale(1.32)}}@keyframes award-fall{0%{opacity:0;transform:translate3d(0,-15px,0) rotate(0deg)}8%{opacity:1}78%{opacity:1}100%{opacity:0;transform:translate3d(var(--drift),470px,0) rotate(var(--spin))}}@media(prefers-reduced-motion:reduce){.achievement-badge.celebrate .achievement-art,.achievement-badge.celebrate .award-star,.award-confetti i{animation:none!important}.award-confetti{display:none}}
+
+ .achievement-badge{max-width:580px;padding:30px 13px 25px;border:1px solid var(--award-edge);border-radius:18px;background:radial-gradient(ellipse at 50% 33%,var(--award-halo),transparent 55%),repeating-linear-gradient(125deg,transparent 0 40px,#ffffff03 40px 41px),linear-gradient(155deg,#141c37,#080b1c 78%);box-shadow:0 12px 32px #05081755,inset 0 0 36px #080c22,inset 0 0 0 5px #ffffff09}
+ .achievement-badge.gold{--award-edge:#eebd51;--award-halo:#efad3e45;--award-accent:#ffeaa0}.achievement-badge.silver{--award-edge:#58c8fa;--award-halo:#3cb8ff42;--award-accent:#c8f7ff}.achievement-badge.bronze{--award-edge:#e98c61;--award-halo:#d35c4e43;--award-accent:#ffd4b8}
+ .achievement-badge:before,.achievement-badge:after{content:"";position:absolute;pointer-events:none;width:60px;height:60px;border-color:var(--award-edge);border-style:solid;opacity:.9}.achievement-badge:before{top:9px;left:9px;border-width:2px 0 0 2px}.achievement-badge:after{bottom:9px;right:9px;border-width:0 2px 2px 0}
+ .achievement-art{width:min(100%,440px);aspect-ratio:420/310;margin:6px auto -4px}.achievement-kicker{font-size:11px;letter-spacing:3px}.achievement-rank{clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,9px 100%,0 50%);border-radius:0;padding:7px 19px;letter-spacing:2px;background:#ffffff12}.achievement-badge .achievement-title{font-size:clamp(26px,6vw,40px);font-weight:950;letter-spacing:1.8px;color:var(--award-accent);text-shadow:0 0 22px var(--award-halo),0 3px 0 #0008}.achievement-badge .achievement-message{font-size:14px;line-height:1.5}.achievement-badge.celebrate .achievement-art{animation:rank-reveal 1s cubic-bezier(.18,.8,.25,1.1) both}.achievement-badge.celebrate .rank-rays{transform-origin:210px 149px;animation:rank-rays 2s ease-out both}.achievement-badge.celebrate .achievement-title{animation:rank-title .65s .4s both}.achievement-badge.celebrate .achievement-rank{animation:rank-title .65s .3s both}
+ @keyframes rank-reveal{0%{opacity:0;transform:scale(.35);filter:brightness(3) blur(4px)}60%{opacity:1;transform:scale(1.06);filter:brightness(1.4)}100%{opacity:1;transform:scale(1);filter:none}}@keyframes rank-rays{0%{opacity:0;transform:scale(.2) rotate(-15deg)}45%{opacity:.45}100%{opacity:.14;transform:scale(1) rotate(0)}}@keyframes rank-title{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.achievement-badge.celebrate .rank-rays,.achievement-badge.celebrate .achievement-title,.achievement-badge.celebrate .achievement-rank{animation:none!important}}
+
+
 </style></head><body><div class="wrap">
 <div class="hero"><div class="brand"><h1>Grade 10 · Final Term I Challenge</h1><p>60 random practice parts · 350 questions</p></div></div>
-<section id="startScreen" class="card start"><div class="start-grid"><div><div class="pill">RANDOM PART CHALLENGE</div><h2>Two rounds. Five hearts.</h2><p>Complete two compulsory rounds, with 10–15 questions in total.</p><ul class="features"><li><span class="tick">✓</span><span>Each challenge has 10–15 questions across two rounds. Each round has one complete part, or two short parts if they fit the total. Every challenge includes one complete Reading passage (Reading 1 or Reading 2). Parts are of different exercise types. Only the current part is visible.</span></li><li><span class="tick">♥</span><span>One wrong answer costs one heart. Correct answers keep your hearts.</span></li><li><span class="tick">↻</span><span>Five hearts are shared across both rounds. Lose all five and restart the challenge with different parts.</span></li><li><span class="tick">✓</span><span>Answer feedback and explanations appear immediately. Finish both rounds with at least one heart to receive your final score out of 10.</span></li></ul></div><div class="startbox"><div class="field"><label for="studentName">Student name / Họ tên học sinh</label><input id="studentName" maxlength="50" required autocomplete="name" placeholder="Enter your name"></div><div id="nameMessage" class="warning hidden" role="alert">Please enter your name.</div><button id="startBtn" class="btn primary wide" type="button">Start random challenge / Bắt đầu</button><p class="note">🔒 Chế độ chọn đề đã khóa. Hệ thống tự chọn các phần khác dạng, ẩn mã đề gốc. Phải hoàn thành 2 Round với tổng 10–15 câu, bắt buộc có 1 bài đọc hiểu (Reading 1 hoặc Reading 2). Có 5 trái tim dùng chung, điểm tổng kết /10 chỉ hiện sau Round 2.</p></div></div></section>
+<section id="startScreen" class="card start"><div class="start-grid"><div><div class="pill">RANDOM PART CHALLENGE</div><h2>Two rounds. Five hearts.</h2><p>Complete two compulsory rounds, with 10–15 questions in total.</p><ul class="features"><li><span class="tick">✓</span><span>Each challenge has 10–15 questions across two rounds. Each round has one complete part, or two short parts if they fit the total. Every challenge includes one complete Reading passage (Reading 1 or Reading 2). Parts are of different exercise types. Only the current part is visible.</span></li><li><span class="tick">♥</span><span>One wrong answer costs one heart. Correct answers keep your hearts.</span></li><li><span class="tick">↻</span><span>Five hearts are shared across both rounds. Lose all five and restart the challenge with different parts.</span></li><li><span class="tick">✓</span><span>Answer feedback and explanations appear immediately. Finish both rounds with at least one heart to receive your final score out of 10 and a Gold, Silver or Bronze achievement badge.</span></li></ul></div><div class="startbox"><div class="field"><label for="studentName">Student name / Họ tên học sinh</label><input id="studentName" maxlength="50" required autocomplete="name" placeholder="Enter your name"></div><div id="nameMessage" class="warning hidden" role="alert">Please enter your name.</div><button id="startBtn" class="btn primary wide" type="button">Start random challenge / Bắt đầu</button><p class="note">🔒 Chế độ chọn đề đã khóa. Hệ thống tự chọn các phần khác dạng, ẩn mã đề gốc. Phải hoàn thành 2 Round với tổng 10–15 câu, bắt buộc có 1 bài đọc hiểu (Reading 1 hoặc Reading 2). Có 5 trái tim dùng chung. Điểm tổng kết /10 và huy hiệu Vàng, Bạc hoặc Đồng chỉ hiện sau khi hoàn thành Round 2.</p></div></div></section>
 <main id="game" class="game"><section class="card topbar challenge-bar"><div><div id="roundLabel" class="progress-label"></div><div class="progress-row"><div class="progress" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div><span id="progressLabel" class="progress-label"></span></div></div><div class="stats"><div id="hearts" class="heart-display" role="status" aria-live="polite"></div><div id="scoreStat" class="stat"></div></div></section><div id="questionsArea"></div><div id="advanceBox" class="card challenge-end hidden"><p>✓ Part complete! Continue with your remaining hearts.</p><button id="advanceBtn" class="btn primary wide" type="button">Continue / Sang phần tiếp theo</button></div><section id="roundEnd" class="card challenge-end hidden" role="status" aria-live="polite"><h2 id="endTitle"></h2><p id="endDetail"></p><button id="nextBtn" class="btn primary wide" type="button">Continue / Tiếp tục</button></section></main>
 <section id="finalScreen" class="card hidden" style="padding:28px;text-align:center" role="status" aria-live="polite">
 <div class="pill">🔒 SUBMITTED · LƯỢT ĐÃ KHÓA</div>
@@ -49,6 +63,58 @@ function partType(p){return p.first<=12?'Cloze':p.first===13?'Arrangement':p.fir
 const $=id=>document.getElementById(id);
 const STORAGE='grade10_two_rounds_10to15_v1';
 const MAX_HEARTS=5, REQUIRED_ROUNDS=2, MIN_TOTAL=10, MAX_TOTAL=15;
+// Preserve submitted results under their original heart rules.
+function heartLimit(r=round){return MAX_HEARTS;}
+function achievement(hearts,limit=MAX_HEARTS){
+ const wrong=limit-hearts;
+ if(hearts<=0||hearts>limit)return null;
+ if(wrong===0)return {tier:'gold',rank:3,title:'GOLD CHAMPION',message:'Xuất sắc! Perfect challenge – không sai câu nào.'};
+ if(wrong<=(limit===3?1:2))return {tier:'silver',rank:2,title:'SILVER STAR',message:'Giỏi lắm! Great work – sai '+wrong+' câu.'};
+ return {tier:'bronze',rank:1,title:'BRONZE ACHIEVER',message:'Hoàn thành tốt! Well done – sai '+wrong+' câu.'};
+}
+function trophyArt(medal){
+ const p={gold:['#fffbd5','#ffdb65','#f3a41b','#9c4c09','#48230c','#ffc943'],silver:['#f5ffff','#b5efff','#69bce7','#3765b6','#142c64','#41dbff'],bronze:['#fff0e0','#ffc18c','#e87b4b','#98432c','#492039','#ff875e']}[medal.tier];
+ const [hi,light,mid,deep,dark,energy]=p,id='rank-'+medal.tier,g=medal.rank===3,e=medal.rank===2;
+ const wing=g?'M155 100 107 60 18 34 49 83 85 103 40 94 76 135 111 151 66 143 106 179 158 197 175 152Z':e?'M155 110 98 77 34 66 67 109 103 128 65 119 96 156 154 184 172 148Z':'M157 125 110 103 69 95 96 139 151 175 174 151Z';
+ const crest=g?'M210 31 291 67 300 170 267 241 210 282 153 241 120 170 129 67Z':e?'M210 42 283 83 296 161 264 234 210 274 156 234 124 161 137 83Z':'M210 58 276 91 286 161 258 225 210 267 162 225 134 161 144 91Z';
+ const crown=g?'<path d="M169 52 160 17 188 34 210 6 232 34 260 17 251 52 210 64Z" fill="url(#'+id+'-metal)" stroke="'+hi+'" stroke-width="2"/><path d="M210 23 221 38 210 48 199 38Z" fill="'+hi+'" stroke="'+deep+'" stroke-width="2"/>':e?'<path d="M210 23 226 43 210 63 194 43Z" fill="url(#'+id+'-gem)" stroke="'+hi+'" stroke-width="2"/>':'<path d="M210 39 220 52 210 64 200 52Z" fill="'+light+'"/>';
+ const stars=Array.from({length:medal.rank},(_,i)=>'<path transform="translate('+(210+(i-(medal.rank-1)/2)*32)+' 259)" d="M0 -10 3 -3 11 -3 5 3 7 11 0 7 -7 11 -5 3 -11 -3 -3 -3Z" fill="url(#'+id+'-metal)" stroke="'+hi+'" stroke-width=".8"/>').join('');
+ return `<svg viewBox="0 0 420 310" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs>
+ <linearGradient id="${id}-metal" x1="0%" y1="0%" x2="100%" y2="85%"><stop stop-color="${hi}"/><stop offset=".24" stop-color="${light}"/><stop offset=".47" stop-color="${deep}"/><stop offset=".55" stop-color="${hi}"/><stop offset=".79" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/></linearGradient>
+ <linearGradient id="${id}-gem" x1="0%" y1="0%" x2="85%" y2="100%"><stop stop-color="${hi}"/><stop offset=".28" stop-color="${light}"/><stop offset=".66" stop-color="${mid}"/><stop offset="1" stop-color="${deep}"/></linearGradient>
+ <linearGradient id="${id}-plate" x2="0%" y2="100%"><stop stop-color="${deep}"/><stop offset=".45" stop-color="${dark}"/><stop offset="1" stop-color="#080c22"/></linearGradient>
+ <radialGradient id="${id}-aura"><stop stop-color="${energy}" stop-opacity=".6"/><stop offset=".55" stop-color="${energy}" stop-opacity=".17"/><stop offset="1" stop-color="${energy}" stop-opacity="0"/></radialGradient>
+ <filter id="${id}-shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000519" flood-opacity=".8"/></filter>
+ <filter id="${id}-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+ <ellipse cx="210" cy="151" rx="197" ry="145" fill="url(#${id}-aura)"/>
+ <g fill="none" stroke="${energy}" stroke-opacity=".38"><circle cx="210" cy="150" r="128" stroke-dasharray="2 8"/><circle cx="210" cy="150" r="113" stroke-dasharray="60 15 4 15"/></g>
+ <g class="rank-rays" fill="${energy}" opacity=".14"><path d="M210 149 16 20 112 33ZM210 149 404 20 308 33ZM210 149 33 257 111 225ZM210 149 387 257 309 225Z"/></g>
+ <g filter="url(#${id}-shadow)" stroke-linejoin="round"><g fill="url(#${id}-metal)" stroke="${dark}" stroke-width="3"><path d="${wing}"/><path d="${wing}" transform="translate(420 0) scale(-1 1)"/></g>
+ <path d="${crest}" fill="url(#${id}-metal)" stroke="${dark}" stroke-width="5"/><path d="${crest}" transform="translate(21 15) scale(.9)" fill="url(#${id}-plate)" stroke="${hi}" stroke-opacity=".8" stroke-width="1.5"/>
+ <path d="M210 72 267 105 277 166 250 218 210 244 170 218 143 166 153 105Z" fill="#0b132b" stroke="${energy}" stroke-opacity=".65" stroke-width="1.5"/>
+ <path d="M210 83 260 112 270 162 245 210 210 233 175 210 150 162 160 112Z" fill="none" stroke="${light}" stroke-opacity=".3" stroke-dasharray="5 5"/>
+ <g stroke="${dark}" stroke-width="2.5">
+ <path d="M169 111 139 103 139 129 153 152 177 163 180 148 161 137 152 118 171 125Z" fill="url(#${id}-metal)"/><path d="M251 111 281 103 281 129 267 152 243 163 240 148 259 137 268 118 249 125Z" fill="url(#${id}-metal)"/>
+ <path d="M200 164 220 164 224 189 245 201 237 211H183L175 201 196 189Z" fill="url(#${id}-metal)"/>
+ <path d="M163 101 210 87 257 101 247 148 230 171 210 180 190 171 173 148Z" fill="url(#${id}-gem)"/>
+ <path d="M163 101 210 112 257 101 210 87Z" fill="${hi}"/><path d="M174 102 210 92 246 102 210 108Z" fill="${dark}" stroke="none"/>
+ <path d="M163 101 210 112 190 171 173 148Z" fill="${light}" opacity=".55" stroke="none"/><path d="M257 101 210 112 230 171 247 148Z" fill="${deep}" opacity=".5" stroke="none"/>
+ <path d="M210 117 221 133 240 136 226 149 229 168 210 158 191 168 194 149 180 136 199 133Z" fill="url(#${id}-metal)" stroke="${hi}" stroke-width="1.5"/>
+ <path d="M210 128 217 143 210 153 203 143Z" fill="${hi}" stroke="none" filter="url(#${id}-glow)"/>
+ <path d="M175 201 245 201 254 219 166 219Z" fill="url(#${id}-metal)"/><path d="M180 205H240L245 215H175Z" fill="#111a33" stroke="${light}" stroke-width="1"/></g>
+ <path d="M134 223 159 218 210 237 261 218 286 223 270 244 210 251 150 244Z" fill="url(#${id}-metal)" stroke="${dark}" stroke-width="3"/><path d="M157 229 210 244 263 229" fill="none" stroke="${hi}" stroke-width="1.3"/></g>
+ ${crown}${stars}<g fill="${hi}" filter="url(#${id}-glow)"><path class="award-star" d="M60 47l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/><path class="award-star" d="M349 65l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><path class="award-star" d="M112 207l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/><path class="award-star" d="M309 198l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/><circle cx="87" cy="29" r="2"/><circle cx="328" cy="35" r="2"/><circle cx="34" cy="155" r="2"/><circle cx="388" cy="130" r="2"/></g></svg>`;
+}
+function renderAward(medal,hearts,fresh){
+ const award=el('section','achievement-badge '+medal.tier+(fresh?' celebrate':''));
+ award.setAttribute('aria-label','Achievement: '+medal.title);
+ const art=el('div','achievement-art');art.innerHTML=trophyArt(medal);
+ const rank=el('div','achievement-rank','LEVEL '+medal.rank+' / '+({gold:'LEGENDARY',silver:'EPIC',bronze:'RARE'}[medal.tier]));
+ const lives=el('div','achievement-hearts','❤️'.repeat(hearts)+'🖤'.repeat(heartLimit()-hearts));lives.setAttribute('aria-label',hearts+' of '+heartLimit()+' hearts remaining');
+ award.append(el('div','achievement-kicker','VICTORY / RANK UNLOCKED'),art,rank,el('h3','achievement-title',medal.title),el('p','achievement-message',medal.message),lives);
+ if(fresh){const confetti=el('div','award-confetti');confetti.setAttribute('aria-hidden','true');const colors=['#ffe18b','#fff','#92d7ff','#f6a8cc','#a7f3d0'];for(let i=0;i<(medal.rank===3?60:medal.rank===2?45:32);i++){const p=el('i','');p.style.setProperty('--x',(i*37%100)+'%');p.style.setProperty('--w',(4+i%5)+'px');p.style.setProperty('--c',colors[i%colors.length]);p.style.setProperty('--duration',(1.9+(i%7)*.17)+'s');p.style.setProperty('--delay',(i%9)*.075+'s');p.style.setProperty('--drift',((i*47%180)-90)+'px');p.style.setProperty('--spin',(i%2?540:-540)+'deg');confetti.append(p);}award.append(confetti);}
+ return award;
+}
 let round=null;
 function shuffle(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function save(){try{sessionStorage.setItem(STORAGE,JSON.stringify(round));}catch(e){}}
@@ -59,7 +125,7 @@ function status(){
  const wrong=allQuestions().filter(q=>Object.hasOwn(round.answers,q.id)&&round.answers[q.id]!==q.correct).length;
  const total=allQuestions().length;
  const previousWrong=round.history.reduce((n,h)=>n+h.wrong,0);
- const hearts=Math.max(0,MAX_HEARTS-previousWrong-wrong);
+ const hearts=Math.max(0,heartLimit()-previousWrong-wrong);
  return {answered,wrong,total,hearts,correct:answered-wrong,ended:hearts===0||answered===total,won:hearts>0&&answered===total};
 }
 function planChallenge(excluded){
@@ -99,7 +165,7 @@ function newRound(name,previous,continueChallenge=false){
  if(!validPlan(plan))throw Error('Invalid challenge plan');
  const parts=plan[history.length].map(id=>byId.get(id));
  const orders={};parts.forEach(p=>p.questions.forEach(q=>orders[q.id]=shuffle(q.options)));
- round={name,number:history.length+1,history,plan,parts:parts.map(p=>p.id),active:0,orders,answers:{},finishedAt:null};
+ round={name,number:history.length+1,history,plan,parts:parts.map(p=>p.id),active:0,orders,answers:{},rulesVersion:3,finishedAt:null};
  save();render();window.scrollTo({top:0,behavior:'instant'});
 }
 function marked(target,value){
@@ -147,12 +213,15 @@ function isComplete(s=status()){return round.number===REQUIRED_ROUNDS&&s.won;}
 function showFinal(s=status()){
  if(!isComplete(s))return;
  // Persist terminal state before changing screens; reload restores the same result.
- if(!round.finishedAt){round.finishedAt=new Date().toISOString();save();}
+ const freshSubmission=!round.finishedAt;
+ if(freshSubmission){round.rulesVersion=3;round.finishedAt=new Date().toISOString();save();}
  const total=round.history.reduce((n,h)=>n+h.total,s.total);
  const correct=round.history.reduce((n,h)=>n+h.correct,s.correct);
  const final=$('finalScore');final.replaceChildren();
  const time=new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date(round.finishedAt));
- final.append(el('h3','','FINAL SCORE'),el('p','','Student: '+round.name),el('div','final-score-number',(10*correct/total).toFixed(2)+' / 10'),el('p','','Correct answers: '+correct+'/'+total+' · Hearts left: '+s.hearts+'/'+MAX_HEARTS),el('p','','Round 1: '+round.history[0].correct+'/'+round.history[0].total+' · Round 2: '+s.correct+'/'+s.total),el('p','','Completed: '+time+' (UTC+7)'));
+ final.append(el('h3','','FINAL SCORE'),el('p','','Student: '+round.name),el('div','final-score-number',(10*correct/total).toFixed(2)+' / 10'),el('p','','Correct answers: '+correct+'/'+total+' · Hearts left: '+s.hearts+'/'+heartLimit()),el('p','','Round 1: '+round.history[0].correct+'/'+round.history[0].total+' · Round 2: '+s.correct+'/'+s.total),el('p','','Completed: '+time+' (UTC+7)'));
+ const medal=achievement(s.hearts,heartLimit());
+ if(medal){final.prepend(renderAward(medal,s.hearts,freshSubmission));}
  $('questionsArea').replaceChildren();
  $('advanceBox').classList.add('hidden');$('roundEnd').classList.add('hidden');
  $('nextBtn').disabled=true;$('advanceBtn').disabled=true;
@@ -224,7 +293,7 @@ function validRound(r){
  const sizes=r.parts.map(id=>byId.get(id).questions.length);
  const pastIds=r.history.flatMap(h=>Array.isArray(h.parts)?h.parts:[]);
  if(new Set([...pastIds,...r.parts]).size!==pastIds.length+r.parts.length)return false;
- if(r.history.some(h=>!Array.isArray(h.parts)||!h.parts.every(id=>byId.has(id))||!Number.isInteger(h.correct)||!Number.isInteger(h.wrong)||h.correct<0||h.wrong<0||h.correct+h.wrong!==h.total||h.total!==h.parts.reduce((n,id)=>n+byId.get(id).questions.length,0)||h.total<5||h.total>12||h.wrong>=MAX_HEARTS))return false;
+ if(r.history.some(h=>!Array.isArray(h.parts)||!h.parts.every(id=>byId.has(id))||!Number.isInteger(h.correct)||!Number.isInteger(h.wrong)||h.correct<0||h.wrong<0||h.correct+h.wrong!==h.total||h.total!==h.parts.reduce((n,id)=>n+byId.get(id).questions.length,0)||h.total<5||h.total>12||h.wrong>=heartLimit(r)))return false;
  if(r.finishedAt&&(!Number.isFinite(Date.parse(r.finishedAt))||r.number!==REQUIRED_ROUNDS))return false;
  if(new Set(r.parts.map(id=>partType(byId.get(id)))).size!==r.parts.length)return false;
  if(!validPlan(r.plan,!!r.finishedAt)||JSON.stringify(r.parts)!==JSON.stringify(r.plan[r.number-1])||r.history.some((h,i)=>JSON.stringify(h.parts)!==JSON.stringify(r.plan[i])))return false;
