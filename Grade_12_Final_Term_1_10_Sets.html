@@ -35,7 +35,7 @@
 
 </style></head><body><div class="wrap">
 <div class="hero"><div class="brand"><h1>Grade 12 · Final Term I Challenge</h1><p>60 random practice parts · 350 questions</p></div></div>
-<section id="startScreen" class="card start"><div class="start-grid"><div><div class="pill">RANDOM PART CHALLENGE</div><h2>Two rounds. Three hearts.</h2><p>Complete two compulsory rounds, with 10–15 questions in total.</p><ul class="features"><li><span class="tick">✓</span><span>Each challenge has 10–15 questions across two rounds. Each round has one complete part, or two short parts if they fit the total. Every challenge includes one complete Reading passage (Reading 1 or Reading 2). Parts are of different exercise types. Only the current part is visible.</span></li><li><span class="tick">♥</span><span>One wrong answer costs one heart. Correct answers keep your hearts.</span></li><li><span class="tick">↻</span><span>Three hearts are shared across both rounds. Lose all three and restart the challenge with different parts.</span></li><li><span class="tick">✓</span><span>Answer feedback and explanations appear immediately. Finish both rounds with at least one heart to receive your final score out of 10 and a Gold, Silver or Bronze achievement badge.</span></li></ul><div class="locked-listening">🔒 Listening locked / Phần nghe tạm khóa</div></div><div class="startbox"><div class="field"><label for="studentName">Student name / Họ tên học sinh</label><input id="studentName" maxlength="50" required autocomplete="name" placeholder="Enter your name"></div><div id="nameMessage" class="warning hidden" role="alert">Please enter your name.</div><button id="startBtn" class="btn primary wide" type="button">Start random challenge / Bắt đầu</button><p class="note">🔒 Chế độ chọn đề đã khóa. Hệ thống tự chọn các phần khác dạng, ẩn mã đề gốc. Phải hoàn thành 2 Round với tổng 10–15 câu, bắt buộc có 1 bài đọc hiểu (Reading 1 hoặc Reading 2). Có 3 trái tim dùng chung. Điểm tổng kết /10 và huy hiệu Vàng, Bạc hoặc Đồng chỉ hiện sau khi hoàn thành Round 2.</p></div></div></section>
+<section id="startScreen" class="card start"><div class="start-grid"><div><div class="pill">RANDOM PART CHALLENGE</div><h2>Two rounds. Five hearts.</h2><p>Complete two compulsory rounds, with 10–15 questions in total.</p><ul class="features"><li><span class="tick">✓</span><span>Each challenge has 10–15 questions across two rounds. Each round has one complete part, or two short parts if they fit the total. Every challenge includes one complete Reading passage (Reading 1 or Reading 2). Parts are of different exercise types. Only the current part is visible.</span></li><li><span class="tick">♥</span><span>One wrong answer costs one heart. Correct answers keep your hearts.</span></li><li><span class="tick">↻</span><span>Five hearts are shared across both rounds. Lose all five and restart the challenge with different parts.</span></li><li><span class="tick">✓</span><span>Answer feedback and explanations appear immediately. Finish both rounds with at least one heart to receive your final score out of 10 and a Gold, Silver or Bronze achievement badge.</span></li></ul><div class="locked-listening">🔒 Listening locked / Phần nghe tạm khóa</div></div><div class="startbox"><div class="field"><label for="studentName">Student name / Họ tên học sinh</label><input id="studentName" maxlength="50" required autocomplete="name" placeholder="Enter your name"></div><div id="nameMessage" class="warning hidden" role="alert">Please enter your name.</div><button id="startBtn" class="btn primary wide" type="button">Start random challenge / Bắt đầu</button><p class="note">🔒 Chế độ chọn đề đã khóa. Hệ thống tự chọn các phần khác dạng, ẩn mã đề gốc. Phải hoàn thành 2 Round với tổng 10–15 câu, bắt buộc có 1 bài đọc hiểu (Reading 1 hoặc Reading 2). Có 5 trái tim dùng chung. Điểm tổng kết /10 và huy hiệu Vàng, Bạc hoặc Đồng chỉ hiện sau khi hoàn thành Round 2.</p></div></div></section>
 <main id="game" class="game"><section class="card topbar challenge-bar"><div><div id="roundLabel" class="progress-label"></div><div class="progress-row"><div class="progress" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div><span id="progressLabel" class="progress-label"></span></div></div><div class="stats"><div id="hearts" class="heart-display" role="status" aria-live="polite"></div><div id="scoreStat" class="stat"></div></div></section><div id="questionsArea"></div><div id="advanceBox" class="card challenge-end hidden"><p>✓ Part complete! Continue with your remaining hearts.</p><button id="advanceBtn" class="btn primary wide" type="button">Continue / Sang phần tiếp theo</button></div><section id="roundEnd" class="card challenge-end hidden" role="status" aria-live="polite"><h2 id="endTitle"></h2><p id="endDetail"></p><button id="nextBtn" class="btn primary wide" type="button">Continue / Tiếp tục</button></section></main>
 <section id="finalScreen" class="card hidden" style="padding:28px;text-align:center" role="status" aria-live="polite">
 <div class="pill">🔒 SUBMITTED · LƯỢT ĐÃ KHÓA</div>
@@ -61,10 +61,16 @@ const byId=new Map(POOL.map(p=>[p.id,p]));
 function partType(p){return p.first<=12?'Cloze':p.first===13?'Arrangement':p.first<=30?'Reading':'Sentence transformation';}
 const $=id=>document.getElementById(id);
 const STORAGE='grade12_two_rounds_10to15_v1';
-const MAX_HEARTS=3, REQUIRED_ROUNDS=2, MIN_TOTAL=10, MAX_TOTAL=15;
-// Keep already-submitted results from the previous five-heart edition locked.
-function heartLimit(r=round){return r&&r.finishedAt&&r.rulesVersion!==2?5:MAX_HEARTS;}
-function achievement(hearts){return hearts===3?{tier:'gold',rank:3,title:'GOLD CHAMPION',message:'Xuất sắc! Perfect challenge – không sai câu nào.'}:hearts===2?{tier:'silver',rank:2,title:'SILVER STAR',message:'Giỏi lắm! Great work – chỉ sai 1 câu.'}:hearts===1?{tier:'bronze',rank:1,title:'BRONZE ACHIEVER',message:'Hoàn thành tốt! Well done – chỉ sai 2 câu.'}:null;}
+const MAX_HEARTS=5, REQUIRED_ROUNDS=2, MIN_TOTAL=10, MAX_TOTAL=15;
+// Preserve submitted results under their original heart rules.
+function heartLimit(r=round){return r&&r.finishedAt&&r.rulesVersion===2?3:MAX_HEARTS;}
+function achievement(hearts,limit=MAX_HEARTS){
+ const wrong=limit-hearts;
+ if(hearts<=0||hearts>limit)return null;
+ if(wrong===0)return {tier:'gold',rank:3,title:'GOLD CHAMPION',message:'Xuất sắc! Perfect challenge – không sai câu nào.'};
+ if(wrong<=(limit===3?1:2))return {tier:'silver',rank:2,title:'SILVER STAR',message:'Giỏi lắm! Great work – sai '+wrong+' câu.'};
+ return {tier:'bronze',rank:1,title:'BRONZE ACHIEVER',message:'Hoàn thành tốt! Well done – sai '+wrong+' câu.'};
+}
 function trophyArt(medal){
  const p={gold:['#fffbd5','#ffdb65','#f3a41b','#9c4c09','#48230c','#ffc943'],silver:['#f5ffff','#b5efff','#69bce7','#3765b6','#142c64','#41dbff'],bronze:['#fff0e0','#ffc18c','#e87b4b','#98432c','#492039','#ff875e']}[medal.tier];
  const [hi,light,mid,deep,dark,energy]=p,id='rank-'+medal.tier,g=medal.rank===3,e=medal.rank===2;
@@ -103,7 +109,7 @@ function renderAward(medal,hearts,fresh){
  award.setAttribute('aria-label','Achievement: '+medal.title);
  const art=el('div','achievement-art');art.innerHTML=trophyArt(medal);
  const rank=el('div','achievement-rank','LEVEL '+medal.rank+' / '+({gold:'LEGENDARY',silver:'EPIC',bronze:'RARE'}[medal.tier]));
- const lives=el('div','achievement-hearts','❤️'.repeat(hearts)+'🖤'.repeat(3-hearts));lives.setAttribute('aria-label',hearts+' of 3 hearts remaining');
+ const lives=el('div','achievement-hearts','❤️'.repeat(hearts)+'🖤'.repeat(heartLimit()-hearts));lives.setAttribute('aria-label',hearts+' of '+heartLimit()+' hearts remaining');
  award.append(el('div','achievement-kicker','VICTORY / RANK UNLOCKED'),art,rank,el('h3','achievement-title',medal.title),el('p','achievement-message',medal.message),lives);
  if(fresh){const confetti=el('div','award-confetti');confetti.setAttribute('aria-hidden','true');const colors=['#ffe18b','#fff','#92d7ff','#f6a8cc','#a7f3d0'];for(let i=0;i<(medal.rank===3?60:medal.rank===2?45:32);i++){const p=el('i','');p.style.setProperty('--x',(i*37%100)+'%');p.style.setProperty('--w',(4+i%5)+'px');p.style.setProperty('--c',colors[i%colors.length]);p.style.setProperty('--duration',(1.9+(i%7)*.17)+'s');p.style.setProperty('--delay',(i%9)*.075+'s');p.style.setProperty('--drift',((i*47%180)-90)+'px');p.style.setProperty('--spin',(i%2?540:-540)+'deg');confetti.append(p);}award.append(confetti);}
  return award;
@@ -158,7 +164,7 @@ function newRound(name,previous,continueChallenge=false){
  if(!validPlan(plan))throw Error('Invalid challenge plan');
  const parts=plan[history.length].map(id=>byId.get(id));
  const orders={};parts.forEach(p=>p.questions.forEach(q=>orders[q.id]=shuffle(q.options)));
- round={name,number:history.length+1,history,plan,parts:parts.map(p=>p.id),active:0,orders,answers:{},rulesVersion:2,finishedAt:null};
+ round={name,number:history.length+1,history,plan,parts:parts.map(p=>p.id),active:0,orders,answers:{},rulesVersion:3,finishedAt:null};
  save();render();window.scrollTo({top:0,behavior:'instant'});
 }
 function marked(target,value){
@@ -207,15 +213,15 @@ function showFinal(s=status()){
  if(!isComplete(s))return;
  // Persist terminal state before changing screens; reload restores the same result.
  const freshSubmission=!round.finishedAt;
- if(freshSubmission){round.rulesVersion=2;round.finishedAt=new Date().toISOString();save();}
+ if(freshSubmission){round.rulesVersion=3;round.finishedAt=new Date().toISOString();save();}
  const total=round.history.reduce((n,h)=>n+h.total,s.total);
  const correct=round.history.reduce((n,h)=>n+h.correct,s.correct);
  const final=$('finalScore');final.replaceChildren();
  const time=new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date(round.finishedAt));
  final.append(el('h3','','FINAL SCORE'),el('p','','Student: '+round.name),el('div','final-score-number',(10*correct/total).toFixed(2)+' / 10'),el('p','','Correct answers: '+correct+'/'+total+' · Hearts left: '+s.hearts+'/'+heartLimit()),el('p','','Round 1: '+round.history[0].correct+'/'+round.history[0].total+' · Round 2: '+s.correct+'/'+s.total),el('p','','Completed: '+time+' (UTC+7)'));
- const medal=round.rulesVersion===2?achievement(s.hearts):null;
+ const medal=[2,3].includes(round.rulesVersion)?achievement(s.hearts,heartLimit()):null;
  if(medal){final.prepend(renderAward(medal,s.hearts,freshSubmission));}
- else if(round.rulesVersion!==2){final.append(el('p','note','Previously submitted under the five-heart rules. Kết quả cũ được giữ nguyên.'));}
+ else if(![2,3].includes(round.rulesVersion)){final.append(el('p','note','Previously submitted under the five-heart rules. Kết quả cũ được giữ nguyên.'));}
  $('questionsArea').replaceChildren();
  $('advanceBox').classList.add('hidden');$('roundEnd').classList.add('hidden');
  $('nextBtn').disabled=true;$('advanceBtn').disabled=true;
@@ -242,7 +248,7 @@ function update(){
  if(s.ended){
    if(!s.won){
      $('endTitle').textContent='💔 Game over · Hết tim!';
-     $('endDetail').textContent='You lost all three hearts. Restart both rounds with new parts. No final score yet.';
+     $('endDetail').textContent='You lost all five hearts. Restart both rounds with new parts. No final score yet.';
      $('nextBtn').textContent='Restart challenge / Làm lại từ Round 1';
    }else if(round.number<REQUIRED_ROUNDS){
      $('endTitle').textContent='✓ Round 1 complete!';
